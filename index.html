@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zzue Workspace</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="container">
+
+    <aside class="sidebar">
+
+        <h2>Zzue Workspace</h2>
+
+        <nav>
+            <ul>
+                <li class="nav-item active" data-section="dashboard">
+                    🏠 Dashboard
+                </li>
+                
+                <li class="nav-item" data-section="quests">
+                    ⚔️ Quests
+                </li>
+                
+                <li class="nav-item" data-section="projects">
+                    🌐 Projects
+                </li>
+                
+                <li class="nav-item" data-section="library">
+                    📚 Library
+                </li>
+                
+                <li class="nav-item" data-section="goals">
+                    🎯 Goals
+                </li>
+                
+                <li class="nav-item" data-section="achievements">
+                    🏆 Achievements
+                </li>
+                <li class="nav-item" data-section="certificates">
+                    🏅 Certificates
+                </li>
+            </ul>
+        </nav>
+
+    </aside>
+
+    <main class="content">
+        <section id="dashboard-section">
+
+        <header class="topbar">
+            <h1>Welcome Back, Megan</h1>
+            <p>Digital Creator • Tokyo, Japan</p>
+            <select id="theme-selector">
+
+                <option value="light">
+                    Light
+                </option>
+            
+                <option value="dark">
+                    Dark
+                </option>
+            
+                <option value="neon">
+                    Neon
+                </option>
+            
+                <option value="rpg">
+                    RPG
+                </option>
+            
+            </select>
+        </header>
+
+        <section class="profile-card">
+
+            <h2 id="level-title"></h2>
+
+<div class="xp-bar">
+    <div class="xp-fill" id="xp-fill"></div>
+</div>
+
+<p id="xp-text"></p>
+<p id="xp-remaining"></p>
+        </section>
+
+        <section class="stats-grid">
+
+            <div class="card">
+                <h3>Projects</h3>
+                <p id="projects-count">0</p>
+            </div>
+            
+            <div class="card">
+                <h3>Quests</h3>
+                <p id="quests-count">0</p>
+            </div>
+            
+            <div class="card">
+                <h3>Achievements</h3>
+                <p id="achievements-count">0</p>
+            </div>
+            
+            
+            <div class="card">
+                <h3>Level</h3>
+                <p id="level-count">1</p>
+            </div>
+
+        </section>
+
+        <section class="quests-section">
+
+            <h2>Current Quests</h2>
+        
+            <div id="dashboard-quests">
+        
+            </div>
+        
+        </section>
+
+        <section class="achievements-section">
+
+            <h2>Achievements</h2>
+        
+            <div id="dashboard-achievements">
+        
+            </div>
+        
+        </section>
+    </section>
+    <section
+    id="quests-section"
+    class="page-section"
+>
+
+    <h2>Current Quests</h2>
+    <button id="add-quest-btn">
+
+        + Add Quest
+    
+    </button>
+    
+    <div
+        id="quest-form"
+        class="hidden"
+    >
+    
+        <input
+            type="text"
+            id="quest-title"
+            placeholder="Quest Title"
+        >
+    
+        <input
+            type="number"
+            id="quest-xp"
+            placeholder="XP Reward"
+        >
+    
+        <input
+            type="text"
+            id="quest-status"
+            placeholder="Status"
+        >
+    
+        <button id="save-quest-btn">
+    
+            Save Quest
+    
+        </button>
+    
+    </div>
+    <div id="quests-container"></div>
+
+</section>
+<section
+    id="achievements-section"
+    class="page-section"
+>
+
+    <h2>Achievements</h2>
+
+    <button id="add-achievement-btn">
+
+        + Add Achievement
+    
+    </button>
+
+    <div
+    id="achievement-form"
+    class="hidden"
+>
+
+    <input
+        type="text"
+        id="achievement-icon"
+        placeholder="🏆"
+    >
+
+    <input
+        type="text"
+        id="achievement-title"
+        placeholder="Achievement Title"
+    >
+
+    <textarea
+        id="achievement-description"
+        placeholder="Description"
+    ></textarea>
+
+    <button id="save-achievement-btn">
+
+        Save Achievement
+
+    </button>
+
+</div>
+
+    <div
+        id="achievements-container"
+    ></div>
+
+</section>
+<section
+    id="projects-section"
+    class="page-section"
+>
+
+    <h2>Projects</h2>
+    <button id="add-project-btn">
+        + Add Project
+    </button>
+    <button id="export-projects-btn">
+
+        Export Projects
+    
+    </button>
+    <div
+    id="project-form"
+    class="hidden"
+>
+
+    <input
+        type="text"
+        id="project-title"
+        placeholder="Project Title"
+    >
+
+    <textarea
+        id="project-description"
+        placeholder="Description"
+    ></textarea>
+
+    <input
+        type="text"
+        id="project-tech"
+        placeholder="HTML, CSS, JS"
+    >
+
+    <button id="save-project-btn">
+        Save Project
+    </button>
+
+</div>
+
+    <div id="projects-container">
+
+    </div>
+
+</section>
+
+
+</section>
+<section
+    id="library-section"
+    class="page-section"
+>
+
+    <h2>Library</h2>
+    <button id="add-library-btn">
+
+        + Add Resource
+    
+    </button>
+    <div
+    id="library-form"
+    class="hidden"
+>
+
+    <input
+        type="text"
+        id="library-title"
+        placeholder="Title"
+    >
+
+    <input
+        type="text"
+        id="library-type"
+        placeholder="Book / Course / Article"
+    >
+
+    <input
+        type="text"
+        id="library-status"
+        placeholder="Completed / In Progress"
+    >
+
+    <input
+        type="number"
+        id="library-rating"
+        placeholder="Rating 1-5"
+    >
+
+    <button id="save-library-btn">
+
+        Save Resource
+
+    </button>
+
+</div>
+
+    <div id="library-container">
+
+    </div>
+
+</section>
+<section
+    id="certificates-section"
+    class="page-section"
+>
+
+    <h2>Certificates</h2>
+    <button id="add-certificate-btn">
+
+        + Add Certificate
+    
+    </button>
+    <div
+    id="certificate-form"
+    class="hidden"
+>
+
+    <input
+        type="text"
+        id="certificate-title"
+        placeholder="Certificate Title"
+    >
+
+    <input
+        type="text"
+        id="certificate-issuer"
+        placeholder="Issuer"
+    >
+
+    <input
+        type="number"
+        id="certificate-year"
+        placeholder="Year"
+    >
+
+    <input
+        type="text"
+        id="certificate-status"
+        placeholder="Completed / In Progress"
+    >
+
+    <button id="save-certificate-btn">
+
+        Save Certificate
+
+    </button>
+
+</div>
+
+    <div id="certificates-container">
+
+    </div>
+
+</section>
+<section
+    id="goals-section"
+    class="page-section"
+>
+
+    <h2>Goals</h2>
+
+    <button id="add-goal-btn">
+
+        + Add Goal
+    
+    </button>
+    <div
+    id="goal-form"
+    class="hidden"
+>
+
+    <input
+        type="text"
+        id="goal-title"
+        placeholder="Goal Title"
+    >
+
+    <input
+        type="number"
+        id="goal-progress"
+        placeholder="Progress %"
+    >
+
+    <button id="save-goal-btn">
+
+        Save Goal
+
+    </button>
+
+</div>
+
+    <div id="goals-container">
+
+    </div>
+
+</section>
+
+    </main>
+
+</div>
+
+<script src="js/app.js"></script>
+
+</body>
+</html>
